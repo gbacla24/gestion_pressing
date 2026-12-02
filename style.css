@@ -1,0 +1,300 @@
+/* =========================================
+   1. VARIABLES DE COULEURS ET STYLE GLOBAL
+   ========================================= */
+:root {
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --primary: #0f4c81;
+  --primary-hover: #09355c;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   2. EN-TÊTE ET NAVIGATION
+   ========================================= */
+header {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 18px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+header h1 {
+  max-width: 1100px;
+  margin: 0 auto 10px auto;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+header nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header nav a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease;
+}
+
+header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+/* =========================================
+   3. ZONE PRINCIPALE ET SECTIONS / CARTES
+   ========================================= */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+main > section,
+main > form,
+main > .table-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+main h2 {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+/* =========================================
+   4. FORMULAIRES, CHAMPS DE RECHERCHE ET BOUTONS
+   ========================================= */
+form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="tel"],
+form input[type="email"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea,
+main input[type="text"],
+main select {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[type="text"],
+form input[type="tel"],
+form input[type="email"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Contrôles ajoutés dynamiquement par app.js au-dessus du tableau */
+main input[type="text"] {
+  min-width: 220px;
+}
+
+main select {
+  min-width: 170px;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus,
+main input:focus,
+main select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+}
+
+button[type="submit"],
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 20px;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button[type="submit"]:hover,
+.btn:hover {
+  background-color: var(--primary-hover);
+}
+
+button[type="submit"]:active,
+.btn:active {
+  transform: scale(0.99);
+}
+
+/* =========================================
+   5. TABLEAUX DE COMMANDES
+   ========================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+thead {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.94rem;
+}
+
+th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eef4fa;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   6. PIED DE PAGE
+   ========================================= */
+footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   7. ADAPTATION MOBILE (TÉLÉPHONE / TABLETTE)
+   ========================================= */
+@media (max-width: 768px) {
+  header {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 1.35rem;
+  }
+
+  main {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  main > section,
+  main > form {
+    padding: 16px;
+  }
+
+  form input[type="text"],
+  form input[type="tel"],
+  form input[type="email"],
+  form input[type="number"],
+  form input[type="date"],
+  form select,
+  form textarea,
+  main input[type="text"],
+  main select {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  button[type="submit"],
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
