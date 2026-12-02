@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ajouter un Client - Gestion de Pressing</title>
+</head>
+<body>
+    <header>
+        <h1>Ajouter un Client</h1>
+        <nav>
+            <a href="index.php">Accueil</a>
+        </nav>
+    </header>
+
+    <main>
+        <form action="ajouter_client.php" method="POST">
+            <label for="nom">Nom :</label><br />
+            <input type="text" id="nom" name="nom" required /><br /><br />
+
+            <label for="telephone">Téléphone :</label><br />
+            <input type="tel" id="telephone" name="telephone" required placeholder="Ex: +225 01234567" /><br /><br />
+
+            <label for="email">Email :</label><br />
+            <input type="email" id="email" name="email" placeholder="exemple@email.com" /><br /><br />
+
+            <button type="submit">Ajouter Client</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pressing Inc.</p>
+    </footer>
+</body>
+</html>
