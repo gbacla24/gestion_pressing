@@ -11,21 +11,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    
+      - name: Récupérer le code
+        uses: actions/checkout@v4
       - name: Récupérer le code
         uses: actions/checkout@v4
 
-      
       - name: Configurer PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           coverage: none
-
-      
       - name: Vérifier la syntaxe PHP
         run: find . -name "*.php" -exec php -l {} +
-
-      
+      - name: Vérifier la syntaxe PHP
+        run: find . -name "*.php" -exec php -l {} +
       - name: Lancer tests/run.php
         run: php tests/run.php
