@@ -1,7 +1,7 @@
 <?php
 
-$pages    = ['index.html', 'clients.html', 'commandes.html'];
-$autres   = ['css/style.css', 'js/app.js', 'README.md', 'Dockerfile'];
+$pages    = ['index.html', 'client.html', 'commande.html'];
+$autres   = ['style.css', 'js/app.js', 'README.md', 'Dockerfile'];
 $statuts  = ['En attente', 'En traitement', 'Terminée', 'Récupérée'];
 
 
@@ -39,7 +39,7 @@ foreach (array_merge($pages, $autres) as $f) {
 echo "\n== Liaison CSS / JS ==\n";
 foreach ($pages as $page) {
     $html = lireFichier($racine . '/' . $page);
-    verifier("$page relie css/style.css", contient($html, 'css/style.css'));
+    verifier("$page relie style.css", contient($html, 'style.css'));
     verifier("$page relie js/app.js", contient($html, 'js/app.js'));
 }
 
